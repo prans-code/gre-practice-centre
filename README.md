@@ -2,7 +2,7 @@
 
 Full-length, timed GRE General Test practice in the current shorter format (since 22 September 2023), as a single web page.
 
-**Use it online:** https://prans-code.github.io/gre-practice-centre/
+**Use it online:** https://gre-practice-centre.vercel.app/ (also on [GitHub Pages](https://prans-code.github.io/gre-practice-centre/))
 
 **Run it on your own computer:** download or clone this repository and open `index.html` in any browser. There is nothing to install. Without the account server, results are saved in your browser only.
 
