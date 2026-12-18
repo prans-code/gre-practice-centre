@@ -1,5 +1,7 @@
 # GRE Practice Centre
 
+[![Tests](https://github.com/prans-code/gre-practice-centre/actions/workflows/tests.yml/badge.svg)](https://github.com/prans-code/gre-practice-centre/actions/workflows/tests.yml)
+
 Full-length, timed GRE General Test practice in the current shorter format (since 22 September 2023), as a single web page.
 
 **Use it online:** https://gre-practice-centre.vercel.app/ (also on [GitHub Pages](https://prans-code.github.io/gre-practice-centre/))

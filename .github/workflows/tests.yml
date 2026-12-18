@@ -1,0 +1,39 @@
+name: Tests
+
+# Runs the self-checks on every push and pull request, and fails if the
+# built pages (index.html, GRE-Practice-Centre.html) are out of date.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Build checks
+        run: python -I tools/test_build.py
+      - name: Randomized test checks
+        run: node tools/test_random.js
+      - name: Practice-by-topic checks
+        run: node tools/test_practice.js
+      - name: Build (validates every test and recomputes every Quant answer)
+        run: python -I src/build.py
+      - name: Built pages are up to date
+        run: |
+          if ! git diff --quiet; then
+            echo "The built pages differ from what is committed. Run 'python -I src/build.py' and commit the result."
+            git diff --stat
+            exit 1
+          fi
