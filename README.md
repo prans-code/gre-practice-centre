@@ -68,4 +68,4 @@ To add a test, write a new `tests/test-NN.json` plus a `tools/checks/tNN_quant.p
 
 ## Licence
 
-MIT (see `LICENSE`). The practice questions are original material written for this project.
+All rights reserved. You may use the site and run an unmodified copy for your own practice, but not copy, change or redistribute the code or the questions. See [LICENSE](LICENSE). The practice questions are original material written for this project.
