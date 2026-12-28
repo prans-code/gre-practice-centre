@@ -13,18 +13,18 @@ Timed GRE practice as a single web page: three full tests, a randomized test, an
 | `tests/` | The questions: `test-01` to `test-03`, `shared-easy.json` and `practice.json` |
 | `src/app.html` | The app: engine, design and the Supabase address |
 | `src/random.js`, `src/practice.js` | The randomized test, and practice by topic |
-| `src/build.py` | Checks every question file and writes the two built pages |
-| `index.html`, `GRE-Practice-Centre.html` | The built pages. Don't edit by hand: the next build overwrites them |
+| `src/build.py` | Checks every question file and writes the three built pages |
+| `index.html`, `GRE-Practice-Centre.html`, `src/artifact.html` | The built pages: the site, the offline copy, and a copy for a private web link. Don't edit by hand: the next build overwrites them |
 | `tools/checks/` | Works out every Quant answer again, separately from the answer key |
 | `supabase/schema.sql` | The database table and its access rules |
 | `docs/` | Supabase setup, how the questions were reviewed, and the original design notes |
 
 ## Making a change
 
-1. Edit the files in `src/` or `tests/`, not the built pages.
+1. Edit the sources in `src/` or `tests/`, not the built pages. `src/artifact.html` is a built page too.
 2. Run `python -I src/build.py`. It stops with a list of problems if a question breaks a rule.
 3. Run the self-tests: `python -I tools/test_build.py`, `node tools/test_random.js` and `node tools/test_practice.js`.
-4. Commit the source and both built pages together.
+4. Commit the source and all three built pages together.
 
 Vercel and GitHub Pages both publish from `main`, so anything merged goes live.
 
